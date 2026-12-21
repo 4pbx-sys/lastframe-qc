@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src file: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>$name · LastFrame QC</title>
+<style>
+:root{color-scheme:dark;--bg:#121416;--panel:#1b1e21;--rule:#33383d;--text:#f1f3f5;--muted:#a6afb8;--lime:#d8ff70;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:15px/1.45 "Segoe UI",system-ui,sans-serif;margin:0}
+main,header{max-width:1280px;padding:0 4%;margin:auto}
+header,.flex,.lane,.row,.brand,.filters,.screenbar{display:flex;align-items:center}
+header,.flex,.screenbar{justify-content:space-between;gap:14px}
+header{height:76px;border-bottom:1px solid var(--rule)}
+.brand{font-weight:680;letter-spacing:-.6px;font-size:20px;gap:10px}
+.brand svg{width:31px;fill:var(--lime)}
+.eyebrow,.when,.length,.scale,.counter,.lane>span,.status{font-family:var(--mono);font-size:12px}
+.eyebrow,.status{color:var(--muted);text-transform:uppercase;letter-spacing:1.2px}
+.status{display:flex;align-items:center;gap:9px;font-size:11px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}
+h1,h2,p{margin:0}
+.intro{margin:34px 0 26px;flex-wrap:wrap}
+.intro>div{min-width:0}
+h1{overflow-wrap:anywhere;font-size:clamp(22px,3vw,36px);line-height:1.2;letter-spacing:-1.2px;font-weight:650}
+.meta{color:var(--muted);margin-top:9px;font-size:13px;word-spacing:2px}
+.summary{font-size:15px;color:var(--lime);font-weight:600}
+button,.file{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,.file:focus-within{outline:2px solid white;outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:14px}
+.overview{padding:20px 24px 18px}
+.scale{display:flex;justify-content:space-between;margin:0 0 12px 86px;color:var(--muted);font-size:11px}
+.lane{margin:6px 0}
+.black{--accent:#ff996e}
+.silence{--accent:#73d0f3}
+.caption{--accent:#c0acff}
+.lane>span{color:var(--accent);width:86px;flex:none}
+.track{background:repeating-linear-gradient(90deg,#30353a 0 calc(5% - 1px),#212529 calc(5% - 1px) 5%);height:16px;position:relative;flex:1;border-radius:4px}
+.track button{position:absolute;top:0;height:100%;border-radius:3px;min-width:3px;background:var(--accent);padding:0}
+.track button:hover,.track button:focus-visible{box-shadow:0 0 0 2px white;z-index:2}
+.grid{margin:24px 0;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
+h2{font-size:18px;font-weight:600;letter-spacing:-.4px}
+.filters{gap:5px;flex-wrap:wrap;padding:16px 0}
+.filters button,.file{font-size:13px;border:1px solid var(--rule);border-radius:7px;padding:7px 11px;background:var(--panel)}
+.filters button[aria-pressed="true"]{background:var(--lime);color:#151808;border-color:var(--lime)}
+.filters b{margin-left:5px;font-weight:500;opacity:.8}
+.list{overflow:hidden}
+.row{width:100%;padding:17px 18px;gap:16px;text-align:left;position:relative}
+.row+.row{border-top:1px solid var(--rule)}
+.row:hover,.file:hover,.filters button:hover{background:#282d31}
+.row.current{background:#292e31;box-shadow:inset 3px 0 0 var(--accent)}
+.when{color:var(--accent)}
+.issue{flex:1}
+.issue b{font-weight:600}
+.issue small,.hint,#empty{display:block;color:var(--muted);font-size:13px}
+.issue small{margin-top:3px}
+.length{color:var(--muted);white-space:nowrap}
+.arrow{font-size:17px}
+#empty{padding:24px}
+[hidden]{display:none!important}
+.player{padding:16px;position:sticky;top:16px}
+.screenbar{padding-bottom:14px}
+video{display:block;width:100%;height:clamp(225px,37vh,460px);background:#0c0e10;border-radius:8px}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.hint{margin:13px 2px 1px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding:20px 0 34px;color:var(--muted);font-size:12px}
+footer p{margin-top:6px}
+@media(max-width:890px){.grid{grid-template-columns:1fr}.player{grid-row:1;position:static}.overview{padding:15px}.intro{margin:24px 0 20px}header{height:62px}}
+@media(max-width:560px){.row{display:grid;grid-template-columns:1fr auto;gap:6px;padding:14px}.issue{grid-area:2/1/3/3}.arrow{display:none}.filters button{font-size:12px;padding:6px 8px}.lane>span{width:73px}.scale{margin-left:73px}.status{font-size:9px}.brand{font-size:18px}.grid{gap:18px}.meta{font-size:12px}}
+@media print{body{background:white;color:black}.grid{display:block}.player,.filters,.arrow{display:none}.panel,.row,.row.current{background:white}.row{break-inside:avoid}.issue small,.meta,.when,.length,.summary,footer,.status{color:#333}.track,.track button{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 30" aria-hidden="true"><path d="M0 2h7v26H0zM11 2h7v26h-7zM22 2l8 0 6 26h-8z"/></svg>LastFrame QC</div>
+  <div class="status">Local report</div>
+</header>
+<main>
+  <div class="flex intro">
+    <div><h1>$name</h1><p class="meta">$width × $height &nbsp;·&nbsp; $fps fps &nbsp;·&nbsp; $codec / $audio &nbsp;·&nbsp; $subtitles</p></div>
+    <p class="summary">$summary</p>
+  </div>
+  <section aria-label="Timeline" class="panel overview">
+    <div class="scale"><span>00:00:00.000</span><span>$duration</span></div>
+    $lanes
+  </section>
+  <div class="grid">
+    <section>
+      <h2>Review queue</h2>
+      <nav class="filters" aria-label="Filter review items">
+        <button aria-pressed="true" data-filter="all">All <b>$total</b></button>
+        <button aria-pressed="false" data-filter="black">Picture <b>$black</b></button>
+        <button aria-pressed="false" data-filter="silence">Audio <b>$silence</b></button>
+        <button aria-pressed="false" data-filter="caption">Captions <b>$caption</b></button>
+      </nav>
+      <div class="panel list">
+        $rows
+        <p id="empty" hidden>No items in this view.</p>
+      </div>
+    </section>
+    <section class="panel player">
+      <div class="screenbar"><h2>Preview</h2>
+        <label class="file">Choose video<input id="pick" type="file" accept="video/*" aria-label="Choose video"></label>
+      </div>
+      <video controls preload="metadata" playsinline data-source="$source" aria-label="Local video preview"></video>
+      <p id="hint" class="hint" role="status">Choose the original video to preview it locally. Select any review item to seek.</p>
+    </section>
+  </div>
+  <footer>
+    <span class="eyebrow">Scan settings</span>
+    <p>Black detection at 98% of pixels · Silence below $limit minimum · Caption limit of $cps characters/sec</p>
+    <p>Times are hours, minutes, seconds and milliseconds. Check intentional fades and pauses before making edits.</p>
+  </footer>
+</main>
+<script>
+const video = document.querySelector('video');
+const hint = document.querySelector('#hint');
+const rows = [...document.querySelectorAll('.row')];
+const filters = [...document.querySelectorAll('[data-filter]')];
+let selected = null;
+let localUrl = null;
+
+function filter(kind) {
+  for (const btn of filters) btn.setAttribute('aria-pressed', String(btn.dataset.filter === kind));
+  for (const row of rows) row.hidden = kind !== 'all' && row.dataset.kind !== kind;
+  document.querySelector('#empty').hidden = rows.some(row => !row.hidden);
+}
+function preview() {
+  const where = selected ? selected.querySelector('.when').textContent : '';
+  if (video.error) {
+    hint.textContent = 'Preview unavailable. Choose the matching file or use the timestamps in your editor.';
+  } else if (!video.readyState) {
+    hint.textContent = (where ? where + ' selected. ' : '') + 'Choose the original video to preview it locally.';
+  } else if (selected) {
+    const at = Number(selected.dataset.at);
+    video.pause();
+    video.currentTime = Math.min(at, Math.max(0, video.duration - 0.001));
+    hint.textContent = at >= video.duration ? 'This cue starts at or beyond the end of the video.' :
+      where + ' · ' + selected.querySelector('b').textContent + ' · Press play to review.';
+  } else {
+    hint.textContent = 'Select a timestamp or a coloured mark to inspect that moment.';
+  }
+}
+function select(row) {
+  if (selected) selected.classList.remove('current');
+  selected = row;
+  row.classList.add('current');
+  preview();
+}
+for (const button of filters) button.onclick = () => filter(button.dataset.filter);
+for (const row of rows) row.onclick = () => {
+  select(row);
+  if (matchMedia('(max-width:890px)').matches) video.scrollIntoView({block:'center'});
+};
+for (const mark of document.querySelectorAll('[data-index]')) mark.onclick = () => {
+  const row = rows[Number(mark.dataset.index)];
+  if (row.hidden) filter('all');
+  select(row);
+  row.focus({preventScroll:true});
+  if (!matchMedia('(max-width:890px)').matches) row.scrollIntoView({block:'nearest'});
+};
+video.onloadedmetadata = preview;
+video.onerror = preview;
+document.querySelector('#pick').onchange = event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (localUrl) URL.revokeObjectURL(localUrl);
+  localUrl = URL.createObjectURL(file);
+  video.src = localUrl;
+};
+if (location.protocol === 'file:' && video.dataset.source) video.src = video.dataset.source;
+filter('all');
+</script>
+</body>
+</html>
